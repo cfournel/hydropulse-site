@@ -174,14 +174,25 @@ SISTER_ORIGIN = "https://onirahypno.com"
 PUBLISHER_LD = {
     "@type": "Organization",
     "name": "Oytaub",
-    "url": "https://play.google.com/store/apps/dev?id=8013150125250994565",
+    "url": "https://oytaub.com/",
+    "sameAs": ["https://play.google.com/store/apps/dev?id=8013150125250994565"],
+}
+
+# The publisher's own site, linked next to the sister app (home page only, same rule).
+PUBLISHER_SITE = {
+    "en": "All our games and apps:",
+    "fr": "Tous nos jeux et applications :",
+    "es": "Todos nuestros juegos y aplicaciones:",
+    "de": "Alle unsere Spiele und Apps:",
+    "pt": "Todos os nossos jogos e aplicativos:",
 }
 
 
 def sister_app(lang):
     lead, name, what = SISTER_APP[lang["code"]]
-    return '\n  <p class="muted">%s <a href="%s%s">%s</a>, %s</p>' % (
-        esc(lead), SISTER_ORIGIN, home_url(lang), esc(name), esc(what))
+    return '\n  <p class="muted">%s <a href="%s%s">%s</a>, %s<br>%s <a href="https://oytaub.com%s">Oytaub</a></p>' % (
+        esc(lead), SISTER_ORIGIN, home_url(lang), esc(name), esc(what),
+        esc(PUBLISHER_SITE[lang["code"]]), home_url(lang))
 
 
 def footer(lang, page="home", sister=False):
